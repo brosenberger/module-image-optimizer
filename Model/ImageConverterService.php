@@ -42,7 +42,7 @@ class ImageConverterService
         }
         foreach ($imageValidator as $validator) {
             if (!$validator instanceof ImageConvertValidationInterface) {
-                $this->logger->critical('BroCode - ImageOptimizer: All validators must implement ImageConvertValidationInterface, ' . get_class($converter) . ' does not!');
+                $this->logger->critical('BroCode - ImageOptimizer: All validators must implement ImageConvertValidationInterface, ' . get_class($validator) . ' does not!');
                 continue;
             }
             $this->imageValidator[$validator->getConverterId()] = $validator;
